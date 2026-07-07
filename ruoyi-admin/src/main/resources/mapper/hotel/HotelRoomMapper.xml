@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.hotel.mapper.HotelRoomMapper">
+    
+    <resultMap type="HotelRoom" id="HotelRoomResult">
+        <result property="id"    column="id"    />
+        <result property="roomNumber"    column="room_number"    />
+        <result property="roomTypeId"    column="room_type_id"    />
+        <result property="floor"    column="floor"    />
+        <result property="roomStatus"    column="room_status"    />
+        <result property="orientation"    column="orientation"    />
+        <result property="hasWindow"    column="has_window"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectHotelRoomVo">
+        select id, room_number, room_type_id, floor, room_status, orientation, has_window, create_by, create_time, update_by, update_time, remark, del_flag from hotel_room
+    </sql>
+
+    <select id="selectHotelRoomList" parameterType="HotelRoom" resultMap="HotelRoomResult">
+        <include refid="selectHotelRoomVo"/>
+        <where>  
+            <if test="roomNumber != null  and roomNumber != ''"> and room_number = #{roomNumber}</if>
+            <if test="roomTypeId != null "> and room_type_id = #{roomTypeId}</if>
+            <if test="floor != null "> and floor = #{floor}</if>
+            <if test="roomStatus != null  and roomStatus != ''"> and room_status = #{roomStatus}</if>
+            <if test="orientation != null  and orientation != ''"> and orientation = #{orientation}</if>
+            <if test="hasWindow != null  and hasWindow != ''"> and has_window = #{hasWindow}</if>
+        </where>
+    </select>
+    
+    <select id="selectHotelRoomById" parameterType="Long" resultMap="HotelRoomResult">
+        <include refid="selectHotelRoomVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertHotelRoom" parameterType="HotelRoom" useGeneratedKeys="true" keyProperty="id">
+        insert into hotel_room
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="roomNumber != null and roomNumber != ''">room_number,</if>
+            <if test="roomTypeId != null">room_type_id,</if>
+            <if test="floor != null">floor,</if>
+            <if test="roomStatus != null and roomStatus != ''">room_status,</if>
+            <if test="orientation != null">orientation,</if>
+            <if test="hasWindow != null">has_window,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="roomNumber != null and roomNumber != ''">#{roomNumber},</if>
+            <if test="roomTypeId != null">#{roomTypeId},</if>
+            <if test="floor != null">#{floor},</if>
+            <if test="roomStatus != null and roomStatus != ''">#{roomStatus},</if>
+            <if test="orientation != null">#{orientation},</if>
+            <if test="hasWindow != null">#{hasWindow},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHotelRoom" parameterType="HotelRoom">
+        update hotel_room
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="roomNumber != null and roomNumber != ''">room_number = #{roomNumber},</if>
+            <if test="roomTypeId != null">room_type_id = #{roomTypeId},</if>
+            <if test="floor != null">floor = #{floor},</if>
+            <if test="roomStatus != null and roomStatus != ''">room_status = #{roomStatus},</if>
+            <if test="orientation != null">orientation = #{orientation},</if>
+            <if test="hasWindow != null">has_window = #{hasWindow},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteHotelRoomById" parameterType="Long">
+        delete from hotel_room where id = #{id}
+    </delete>
+
+    <delete id="deleteHotelRoomByIds" parameterType="String">
+        delete from hotel_room where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

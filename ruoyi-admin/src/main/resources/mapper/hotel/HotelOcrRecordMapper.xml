@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.hotel.mapper.HotelOcrRecordMapper">
+    
+    <resultMap type="HotelOcrRecord" id="HotelOcrRecordResult">
+        <result property="ocrId"    column="ocr_id"    />
+        <result property="imageName"    column="image_name"    />
+        <result property="imagePath"    column="image_path"    />
+        <result property="imageType"    column="image_type"    />
+        <result property="ocrResult"    column="ocr_result"    />
+        <result property="ocrStatus"    column="ocr_status"    />
+        <result property="recognizeTime"    column="recognize_time"    />
+        <result property="errorMessage"    column="error_message"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectHotelOcrRecordVo">
+        select ocr_id, image_name, image_path, image_type, ocr_result, ocr_status, recognize_time, error_message, remark, create_by, create_time, update_by, update_time from hotel_ocr_record
+    </sql>
+
+    <select id="selectHotelOcrRecordList" parameterType="HotelOcrRecord" resultMap="HotelOcrRecordResult">
+        <include refid="selectHotelOcrRecordVo"/>
+        <where>  
+            <if test="ocrId != null "> and ocr_id = #{ocrId}</if>
+            <if test="imageName != null  and imageName != ''"> and image_name like concat('%', #{imageName}, '%')</if>
+            <if test="imageType != null  and imageType != ''"> and image_type = #{imageType}</if>
+            <if test="ocrStatus != null  and ocrStatus != ''"> and ocr_status = #{ocrStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectHotelOcrRecordByOcrId" parameterType="Long" resultMap="HotelOcrRecordResult">
+        <include refid="selectHotelOcrRecordVo"/>
+        where ocr_id = #{ocrId}
+    </select>
+
+    <insert id="insertHotelOcrRecord" parameterType="HotelOcrRecord" useGeneratedKeys="true" keyProperty="ocrId">
+        insert into hotel_ocr_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="imageName != null and imageName != ''">image_name,</if>
+            <if test="imagePath != null and imagePath != ''">image_path,</if>
+            <if test="imageType != null">image_type,</if>
+            <if test="ocrResult != null">ocr_result,</if>
+            <if test="ocrStatus != null">ocr_status,</if>
+            <if test="recognizeTime != null">recognize_time,</if>
+            <if test="errorMessage != null">error_message,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="imageName != null and imageName != ''">#{imageName},</if>
+            <if test="imagePath != null and imagePath != ''">#{imagePath},</if>
+            <if test="imageType != null">#{imageType},</if>
+            <if test="ocrResult != null">#{ocrResult},</if>
+            <if test="ocrStatus != null">#{ocrStatus},</if>
+            <if test="recognizeTime != null">#{recognizeTime},</if>
+            <if test="errorMessage != null">#{errorMessage},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHotelOcrRecord" parameterType="HotelOcrRecord">
+        update hotel_ocr_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="imageName != null and imageName != ''">image_name = #{imageName},</if>
+            <if test="imagePath != null and imagePath != ''">image_path = #{imagePath},</if>
+            <if test="imageType != null">image_type = #{imageType},</if>
+            <if test="ocrResult != null">ocr_result = #{ocrResult},</if>
+            <if test="ocrStatus != null">ocr_status = #{ocrStatus},</if>
+            <if test="recognizeTime != null">recognize_time = #{recognizeTime},</if>
+            <if test="errorMessage != null">error_message = #{errorMessage},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where ocr_id = #{ocrId}
+    </update>
+
+    <delete id="deleteHotelOcrRecordByOcrId" parameterType="Long">
+        delete from hotel_ocr_record where ocr_id = #{ocrId}
+    </delete>
+
+    <delete id="deleteHotelOcrRecordByOcrIds" parameterType="String">
+        delete from hotel_ocr_record where ocr_id in 
+        <foreach item="ocrId" collection="array" open="(" separator="," close=")">
+            #{ocrId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.hotel.mapper.HotelCheckInMapper">
+    
+    <resultMap type="HotelCheckIn" id="HotelCheckInResult">
+        <result property="id"    column="id"    />
+        <result property="checkInCode"    column="check_in_code"    />
+        <result property="reservationId"    column="reservation_id"    />
+        <result property="customerId"    column="customer_id"    />
+        <result property="roomId"    column="room_id"    />
+        <result property="roomTypeId"    column="room_type_id"    />
+        <result property="checkInDate"    column="check_in_date"    />
+        <result property="expectedCheckOutDate"    column="expected_check_out_date"    />
+        <result property="actualCheckOutDate"    column="actual_check_out_date"    />
+        <result property="nights"    column="nights"    />
+        <result property="pricePerNight"    column="price_per_night"    />
+        <result property="depositAmount"    column="deposit_amount"    />
+        <result property="totalRoomCharge"    column="total_room_charge"    />
+        <result property="totalExtraCharge"    column="total_extra_charge"    />
+        <result property="totalAmount"    column="total_amount"    />
+        <result property="depositReturned"    column="deposit_returned"    />
+        <result property="hasRoomChange"    column="has_room_change"    />
+        <result property="originalRoomId"    column="original_room_id"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectHotelCheckInVo">
+        select id, check_in_code, reservation_id, customer_id, room_id, room_type_id, check_in_date, expected_check_out_date, actual_check_out_date, nights, price_per_night, deposit_amount, total_room_charge, total_extra_charge, total_amount, deposit_returned, has_room_change, original_room_id, status, create_by, create_time, update_by, update_time, remark, del_flag from hotel_check_in
+    </sql>
+
+    <select id="selectHotelCheckInList" parameterType="HotelCheckIn" resultMap="HotelCheckInResult">
+        <include refid="selectHotelCheckInVo"/>
+        <where>  
+            <if test="checkInCode != null  and checkInCode != ''"> and check_in_code = #{checkInCode}</if>
+            <if test="reservationId != null "> and reservation_id = #{reservationId}</if>
+            <if test="customerId != null "> and customer_id = #{customerId}</if>
+            <if test="roomId != null "> and room_id = #{roomId}</if>
+            <if test="roomTypeId != null "> and room_type_id = #{roomTypeId}</if>
+            <if test="checkInDate != null "> and check_in_date = #{checkInDate}</if>
+            <if test="expectedCheckOutDate != null "> and expected_check_out_date = #{expectedCheckOutDate}</if>
+            <if test="actualCheckOutDate != null "> and actual_check_out_date = #{actualCheckOutDate}</if>
+            <if test="nights != null "> and nights = #{nights}</if>
+            <if test="pricePerNight != null "> and price_per_night = #{pricePerNight}</if>
+            <if test="depositAmount != null "> and deposit_amount = #{depositAmount}</if>
+            <if test="totalRoomCharge != null "> and total_room_charge = #{totalRoomCharge}</if>
+            <if test="totalExtraCharge != null "> and total_extra_charge = #{totalExtraCharge}</if>
+            <if test="totalAmount != null "> and total_amount = #{totalAmount}</if>
+            <if test="depositReturned != null "> and deposit_returned = #{depositReturned}</if>
+            <if test="hasRoomChange != null  and hasRoomChange != ''"> and has_room_change = #{hasRoomChange}</if>
+            <if test="originalRoomId != null "> and original_room_id = #{originalRoomId}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectHotelCheckInById" parameterType="Long" resultMap="HotelCheckInResult">
+        <include refid="selectHotelCheckInVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertHotelCheckIn" parameterType="HotelCheckIn" useGeneratedKeys="true" keyProperty="id">
+        insert into hotel_check_in
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="checkInCode != null and checkInCode != ''">check_in_code,</if>
+            <if test="reservationId != null">reservation_id,</if>
+            <if test="customerId != null">customer_id,</if>
+            <if test="roomId != null">room_id,</if>
+            <if test="roomTypeId != null">room_type_id,</if>
+            <if test="checkInDate != null">check_in_date,</if>
+            <if test="expectedCheckOutDate != null">expected_check_out_date,</if>
+            <if test="actualCheckOutDate != null">actual_check_out_date,</if>
+            <if test="nights != null">nights,</if>
+            <if test="pricePerNight != null">price_per_night,</if>
+            <if test="depositAmount != null">deposit_amount,</if>
+            <if test="totalRoomCharge != null">total_room_charge,</if>
+            <if test="totalExtraCharge != null">total_extra_charge,</if>
+            <if test="totalAmount != null">total_amount,</if>
+            <if test="depositReturned != null">deposit_returned,</if>
+            <if test="hasRoomChange != null and hasRoomChange != ''">has_room_change,</if>
+            <if test="originalRoomId != null">original_room_id,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="checkInCode != null and checkInCode != ''">#{checkInCode},</if>
+            <if test="reservationId != null">#{reservationId},</if>
+            <if test="customerId != null">#{customerId},</if>
+            <if test="roomId != null">#{roomId},</if>
+            <if test="roomTypeId != null">#{roomTypeId},</if>
+            <if test="checkInDate != null">#{checkInDate},</if>
+            <if test="expectedCheckOutDate != null">#{expectedCheckOutDate},</if>
+            <if test="actualCheckOutDate != null">#{actualCheckOutDate},</if>
+            <if test="nights != null">#{nights},</if>
+            <if test="pricePerNight != null">#{pricePerNight},</if>
+            <if test="depositAmount != null">#{depositAmount},</if>
+            <if test="totalRoomCharge != null">#{totalRoomCharge},</if>
+            <if test="totalExtraCharge != null">#{totalExtraCharge},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="depositReturned != null">#{depositReturned},</if>
+            <if test="hasRoomChange != null and hasRoomChange != ''">#{hasRoomChange},</if>
+            <if test="originalRoomId != null">#{originalRoomId},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHotelCheckIn" parameterType="HotelCheckIn">
+        update hotel_check_in
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="checkInCode != null and checkInCode != ''">check_in_code = #{checkInCode},</if>
+            <if test="reservationId != null">reservation_id = #{reservationId},</if>
+            <if test="customerId != null">customer_id = #{customerId},</if>
+            <if test="roomId != null">room_id = #{roomId},</if>
+            <if test="roomTypeId != null">room_type_id = #{roomTypeId},</if>
+            <if test="checkInDate != null">check_in_date = #{checkInDate},</if>
+            <if test="expectedCheckOutDate != null">expected_check_out_date = #{expectedCheckOutDate},</if>
+            <if test="actualCheckOutDate != null">actual_check_out_date = #{actualCheckOutDate},</if>
+            <if test="nights != null">nights = #{nights},</if>
+            <if test="pricePerNight != null">price_per_night = #{pricePerNight},</if>
+            <if test="depositAmount != null">deposit_amount = #{depositAmount},</if>
+            <if test="totalRoomCharge != null">total_room_charge = #{totalRoomCharge},</if>
+            <if test="totalExtraCharge != null">total_extra_charge = #{totalExtraCharge},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="depositReturned != null">deposit_returned = #{depositReturned},</if>
+            <if test="hasRoomChange != null and hasRoomChange != ''">has_room_change = #{hasRoomChange},</if>
+            <if test="originalRoomId != null">original_room_id = #{originalRoomId},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteHotelCheckInById" parameterType="Long">
+        delete from hotel_check_in where id = #{id}
+    </delete>
+
+    <delete id="deleteHotelCheckInByIds" parameterType="String">
+        delete from hotel_check_in where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

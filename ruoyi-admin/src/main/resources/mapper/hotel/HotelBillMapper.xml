@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.hotel.mapper.HotelBillMapper">
+    
+    <resultMap type="HotelBill" id="HotelBillResult">
+        <result property="id"    column="id"    />
+        <result property="billCode"    column="bill_code"    />
+        <result property="checkInId"    column="check_in_id"    />
+        <result property="customerId"    column="customer_id"    />
+        <result property="roomId"    column="room_id"    />
+        <result property="billDate"    column="bill_date"    />
+        <result property="roomCharge"    column="room_charge"    />
+        <result property="extraCharge"    column="extra_charge"    />
+        <result property="totalAmount"    column="total_amount"    />
+        <result property="depositPaid"    column="deposit_paid"    />
+        <result property="depositReturned"    column="deposit_returned"    />
+        <result property="actualPayment"    column="actual_payment"    />
+        <result property="paymentMethod"    column="payment_method"    />
+        <result property="invoiceStatus"    column="invoice_status"    />
+        <result property="invoiceTitle"    column="invoice_title"    />
+        <result property="invoiceType"    column="invoice_type"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectHotelBillVo">
+        select id, bill_code, check_in_id, customer_id, room_id, bill_date, room_charge, extra_charge, total_amount, deposit_paid, deposit_returned, actual_payment, payment_method, invoice_status, invoice_title, invoice_type, status, create_by, create_time, update_by, update_time, remark, del_flag from hotel_bill
+    </sql>
+
+    <select id="selectHotelBillList" parameterType="HotelBill" resultMap="HotelBillResult">
+        <include refid="selectHotelBillVo"/>
+        <where>  
+            <if test="billCode != null  and billCode != ''"> and bill_code = #{billCode}</if>
+            <if test="checkInId != null "> and check_in_id = #{checkInId}</if>
+            <if test="customerId != null "> and customer_id = #{customerId}</if>
+            <if test="roomId != null "> and room_id = #{roomId}</if>
+            <if test="billDate != null "> and bill_date = #{billDate}</if>
+            <if test="roomCharge != null "> and room_charge = #{roomCharge}</if>
+            <if test="extraCharge != null "> and extra_charge = #{extraCharge}</if>
+            <if test="totalAmount != null "> and total_amount = #{totalAmount}</if>
+            <if test="depositPaid != null "> and deposit_paid = #{depositPaid}</if>
+            <if test="depositReturned != null "> and deposit_returned = #{depositReturned}</if>
+            <if test="actualPayment != null "> and actual_payment = #{actualPayment}</if>
+            <if test="paymentMethod != null  and paymentMethod != ''"> and payment_method = #{paymentMethod}</if>
+            <if test="invoiceStatus != null  and invoiceStatus != ''"> and invoice_status = #{invoiceStatus}</if>
+            <if test="invoiceTitle != null  and invoiceTitle != ''"> and invoice_title = #{invoiceTitle}</if>
+            <if test="invoiceType != null  and invoiceType != ''"> and invoice_type = #{invoiceType}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectHotelBillById" parameterType="Long" resultMap="HotelBillResult">
+        <include refid="selectHotelBillVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertHotelBill" parameterType="HotelBill" useGeneratedKeys="true" keyProperty="id">
+        insert into hotel_bill
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="billCode != null and billCode != ''">bill_code,</if>
+            <if test="checkInId != null">check_in_id,</if>
+            <if test="customerId != null">customer_id,</if>
+            <if test="roomId != null">room_id,</if>
+            <if test="billDate != null">bill_date,</if>
+            <if test="roomCharge != null">room_charge,</if>
+            <if test="extraCharge != null">extra_charge,</if>
+            <if test="totalAmount != null">total_amount,</if>
+            <if test="depositPaid != null">deposit_paid,</if>
+            <if test="depositReturned != null">deposit_returned,</if>
+            <if test="actualPayment != null">actual_payment,</if>
+            <if test="paymentMethod != null">payment_method,</if>
+            <if test="invoiceStatus != null">invoice_status,</if>
+            <if test="invoiceTitle != null">invoice_title,</if>
+            <if test="invoiceType != null">invoice_type,</if>
+            <if test="status != null and status != ''">status,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="billCode != null and billCode != ''">#{billCode},</if>
+            <if test="checkInId != null">#{checkInId},</if>
+            <if test="customerId != null">#{customerId},</if>
+            <if test="roomId != null">#{roomId},</if>
+            <if test="billDate != null">#{billDate},</if>
+            <if test="roomCharge != null">#{roomCharge},</if>
+            <if test="extraCharge != null">#{extraCharge},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="depositPaid != null">#{depositPaid},</if>
+            <if test="depositReturned != null">#{depositReturned},</if>
+            <if test="actualPayment != null">#{actualPayment},</if>
+            <if test="paymentMethod != null">#{paymentMethod},</if>
+            <if test="invoiceStatus != null">#{invoiceStatus},</if>
+            <if test="invoiceTitle != null">#{invoiceTitle},</if>
+            <if test="invoiceType != null">#{invoiceType},</if>
+            <if test="status != null and status != ''">#{status},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHotelBill" parameterType="HotelBill">
+        update hotel_bill
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="billCode != null and billCode != ''">bill_code = #{billCode},</if>
+            <if test="checkInId != null">check_in_id = #{checkInId},</if>
+            <if test="customerId != null">customer_id = #{customerId},</if>
+            <if test="roomId != null">room_id = #{roomId},</if>
+            <if test="billDate != null">bill_date = #{billDate},</if>
+            <if test="roomCharge != null">room_charge = #{roomCharge},</if>
+            <if test="extraCharge != null">extra_charge = #{extraCharge},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="depositPaid != null">deposit_paid = #{depositPaid},</if>
+            <if test="depositReturned != null">deposit_returned = #{depositReturned},</if>
+            <if test="actualPayment != null">actual_payment = #{actualPayment},</if>
+            <if test="paymentMethod != null">payment_method = #{paymentMethod},</if>
+            <if test="invoiceStatus != null">invoice_status = #{invoiceStatus},</if>
+            <if test="invoiceTitle != null">invoice_title = #{invoiceTitle},</if>
+            <if test="invoiceType != null">invoice_type = #{invoiceType},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteHotelBillById" parameterType="Long">
+        delete from hotel_bill where id = #{id}
+    </delete>
+
+    <delete id="deleteHotelBillByIds" parameterType="String">
+        delete from hotel_bill where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

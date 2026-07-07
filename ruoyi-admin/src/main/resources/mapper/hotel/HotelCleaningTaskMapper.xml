@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.hotel.mapper.HotelCleaningTaskMapper">
+
+    <resultMap type="HotelCleaningTask" id="HotelCleaningTaskResult">
+        <result property="id" column="id" />
+        <result property="taskCode" column="task_code" />
+        <result property="roomId" column="room_id" />
+        <result property="roomNumber" column="room_number" />
+        <result property="floor" column="floor" />
+        <result property="source" column="source" />
+        <result property="taskStatus" column="task_status" />
+        <result property="assignedTo" column="assigned_to" />
+        <result property="startTime" column="start_time" />
+        <result property="completeTime" column="complete_time" />
+        <result property="checkBy" column="check_by" />
+        <result property="checkTime" column="check_time" />
+        <result property="checkResult" column="check_result" />
+        <result property="rejectReason" column="reject_reason" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="remark" column="remark" />
+        <result property="delFlag" column="del_flag" />
+    </resultMap>
+
+    <sql id="selectHotelCleaningTaskVo">
+        select id, task_code, room_id, room_number, floor, source, task_status, assigned_to,
+               start_time, complete_time, check_by, check_time, check_result, reject_reason,
+               create_by, create_time, update_by, update_time, remark, del_flag
+        from hotel_cleaning_task
+    </sql>
+
+    <select id="selectHotelCleaningTaskList" parameterType="HotelCleaningTask" resultMap="HotelCleaningTaskResult">
+        <include refid="selectHotelCleaningTaskVo"/>
+        <where>
+            <if test="taskCode != null and taskCode != ''"> and task_code like concat('%', #{taskCode}, '%')</if>
+            <if test="roomId != null"> and room_id = #{roomId}</if>
+            <if test="roomNumber != null and roomNumber != ''"> and room_number = #{roomNumber}</if>
+            <if test="floor != null"> and floor = #{floor}</if>
+            <if test="source != null and source != ''"> and source = #{source}</if>
+            <if test="taskStatus != null and taskStatus != ''"> and task_status = #{taskStatus}</if>
+            <if test="assignedTo != null and assignedTo != ''"> and assigned_to like concat('%', #{assignedTo}, '%')</if>
+            <if test="delFlag != null and delFlag != ''"> and del_flag = #{delFlag}</if>
+            <if test="delFlag == null or delFlag == ''"> and del_flag = '0'</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectHotelCleaningTaskById" parameterType="Long" resultMap="HotelCleaningTaskResult">
+        <include refid="selectHotelCleaningTaskVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertHotelCleaningTask" parameterType="HotelCleaningTask" useGeneratedKeys="true" keyProperty="id">
+        insert into hotel_cleaning_task
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="taskCode != null and taskCode != ''">task_code,</if>
+            <if test="roomId != null">room_id,</if>
+            <if test="roomNumber != null and roomNumber != ''">room_number,</if>
+            <if test="floor != null">floor,</if>
+            <if test="source != null and source != ''">source,</if>
+            <if test="taskStatus != null and taskStatus != ''">task_status,</if>
+            <if test="assignedTo != null">assigned_to,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="completeTime != null">complete_time,</if>
+            <if test="checkBy != null">check_by,</if>
+            <if test="checkTime != null">check_time,</if>
+            <if test="checkResult != null">check_result,</if>
+            <if test="rejectReason != null">reject_reason,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="taskCode != null and taskCode != ''">#{taskCode},</if>
+            <if test="roomId != null">#{roomId},</if>
+            <if test="roomNumber != null and roomNumber != ''">#{roomNumber},</if>
+            <if test="floor != null">#{floor},</if>
+            <if test="source != null and source != ''">#{source},</if>
+            <if test="taskStatus != null and taskStatus != ''">#{taskStatus},</if>
+            <if test="assignedTo != null">#{assignedTo},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="completeTime != null">#{completeTime},</if>
+            <if test="checkBy != null">#{checkBy},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+            <if test="checkResult != null">#{checkResult},</if>
+            <if test="rejectReason != null">#{rejectReason},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+        </trim>
+    </insert>
+
+    <update id="updateHotelCleaningTask" parameterType="HotelCleaningTask">
+        update hotel_cleaning_task
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskCode != null and taskCode != ''">task_code = #{taskCode},</if>
+            <if test="roomId != null">room_id = #{roomId},</if>
+            <if test="roomNumber != null and roomNumber != ''">room_number = #{roomNumber},</if>
+            <if test="floor != null">floor = #{floor},</if>
+            <if test="source != null and source != ''">source = #{source},</if>
+            <if test="taskStatus != null and taskStatus != ''">task_status = #{taskStatus},</if>
+            <if test="assignedTo != null">assigned_to = #{assignedTo},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="completeTime != null">complete_time = #{completeTime},</if>
+            <if test="checkBy != null">check_by = #{checkBy},</if>
+            <if test="checkTime != null">check_time = #{checkTime},</if>
+            <if test="checkResult != null">check_result = #{checkResult},</if>
+            <if test="rejectReason != null">reject_reason = #{rejectReason},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteHotelCleaningTaskById" parameterType="Long">
+        delete from hotel_cleaning_task where id = #{id}
+    </delete>
+
+    <delete id="deleteHotelCleaningTaskByIds" parameterType="String">
+        delete from hotel_cleaning_task where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

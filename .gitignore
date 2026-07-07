@@ -41,6 +41,14 @@ nbdist/
 *.log
 *.xml.versionsBackup
 *.swp
+.DS_Store
+**/.DS_Store
+.Rhistory
+logs/
+uploadPath/
+ruoyi-admin/uploadPath/
+node_modules/
+ruoyi-ui/node_modules/
 
 !*/build/*.java
 !*/build/*.html

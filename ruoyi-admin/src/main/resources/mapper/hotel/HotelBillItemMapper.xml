@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.hotel.mapper.HotelBillItemMapper">
+    
+    <resultMap type="HotelBillItem" id="HotelBillItemResult">
+        <result property="id"    column="id"    />
+        <result property="billId"    column="bill_id"    />
+        <result property="checkInId"    column="check_in_id"    />
+        <result property="itemType"    column="item_type"    />
+        <result property="itemName"    column="item_name"    />
+        <result property="unitPrice"    column="unit_price"    />
+        <result property="quantity"    column="quantity"    />
+        <result property="amount"    column="amount"    />
+        <result property="chargeDate"    column="charge_date"    />
+        <result property="description"    column="description"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectHotelBillItemVo">
+        select id, bill_id, check_in_id, item_type, item_name, unit_price, quantity, amount, charge_date, description, create_by, create_time, update_by, update_time, remark, del_flag from hotel_bill_item
+    </sql>
+
+    <select id="selectHotelBillItemList" parameterType="HotelBillItem" resultMap="HotelBillItemResult">
+        <include refid="selectHotelBillItemVo"/>
+        <where>  
+            <if test="billId != null "> and bill_id = #{billId}</if>
+            <if test="checkInId != null "> and check_in_id = #{checkInId}</if>
+            <if test="itemType != null  and itemType != ''"> and item_type = #{itemType}</if>
+            <if test="itemName != null  and itemName != ''"> and item_name like concat('%', #{itemName}, '%')</if>
+            <if test="unitPrice != null "> and unit_price = #{unitPrice}</if>
+            <if test="quantity != null "> and quantity = #{quantity}</if>
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="chargeDate != null "> and charge_date = #{chargeDate}</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+        </where>
+    </select>
+    
+    <select id="selectHotelBillItemById" parameterType="Long" resultMap="HotelBillItemResult">
+        <include refid="selectHotelBillItemVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertHotelBillItem" parameterType="HotelBillItem" useGeneratedKeys="true" keyProperty="id">
+        insert into hotel_bill_item
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="billId != null">bill_id,</if>
+            <if test="checkInId != null">check_in_id,</if>
+            <if test="itemType != null and itemType != ''">item_type,</if>
+            <if test="itemName != null and itemName != ''">item_name,</if>
+            <if test="unitPrice != null">unit_price,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="amount != null">amount,</if>
+            <if test="chargeDate != null">charge_date,</if>
+            <if test="description != null">description,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="delFlag != null and delFlag != ''">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="billId != null">#{billId},</if>
+            <if test="checkInId != null">#{checkInId},</if>
+            <if test="itemType != null and itemType != ''">#{itemType},</if>
+            <if test="itemName != null and itemName != ''">#{itemName},</if>
+            <if test="unitPrice != null">#{unitPrice},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="chargeDate != null">#{chargeDate},</if>
+            <if test="description != null">#{description},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="delFlag != null and delFlag != ''">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHotelBillItem" parameterType="HotelBillItem">
+        update hotel_bill_item
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="billId != null">bill_id = #{billId},</if>
+            <if test="checkInId != null">check_in_id = #{checkInId},</if>
+            <if test="itemType != null and itemType != ''">item_type = #{itemType},</if>
+            <if test="itemName != null and itemName != ''">item_name = #{itemName},</if>
+            <if test="unitPrice != null">unit_price = #{unitPrice},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="chargeDate != null">charge_date = #{chargeDate},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlag != null and delFlag != ''">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteHotelBillItemById" parameterType="Long">
+        delete from hotel_bill_item where id = #{id}
+    </delete>
+
+    <delete id="deleteHotelBillItemByIds" parameterType="String">
+        delete from hotel_bill_item where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
